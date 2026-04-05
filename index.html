@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { background-color: #0f172a; color: white; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .hover-glow:hover { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); transform: translateY(-5px); transition: all 0.3s; }
+    </style>
+</head>
+<body x-data="{ activeTab: 'projects' }">
+
+    <nav class="fixed top-0 w-full z-50 glass py-4 px-8 flex justify-between items-center">
+        <h1 class="text-xl font-bold tracking-tighter">PORTFOLIO<span class="text-blue-500">.</span>26</h1>
+        <div class="space-x-6 text-sm uppercase tracking-widest">
+            <a href="#work" class="hover:text-blue-400">Work</a>
+            <a href="#about" class="hover:text-blue-400">About</a>
+            <a href="#contact" class="hover:text-blue-400">Contact</a>
+        </div>
+    </nav>
+
+    <section class="h-screen flex flex-col justify-center items-center text-center px-4">
+        <div class="animate-pulse mb-4 text-blue-500 text-sm tracking-[0.3em]">AVAILABLE FOR HIRE</div>
+        <h2 class="text-6xl md:text-8xl font-black mb-6 leading-none">CREATIVE <br> DEVELOPER</h2>
+        <p class="max-w-md text-gray-400">Building immersive digital experiences at the intersection of code and art.</p>
+        <div class="mt-10 animate-bounce text-gray-500">↓</div>
+    </section>
+
+    <section id="work" class="py-20 px-8 max-w-6xl mx-auto">
+        <div class="flex justify-between items-end mb-12">
+            <h3 class="text-4xl font-bold">Selected Work</h3>
+            <div class="flex space-x-2 glass p-1 rounded-full">
+                <button @click="activeTab = 'projects'" :class="activeTab === 'projects' ? 'bg-blue-600' : ''" class="px-4 py-1 rounded-full text-xs transition">PROJECTS</button>
+                <button @click="activeTab = 'labs'" :class="activeTab === 'labs' ? 'bg-blue-600' : ''" class="px-4 py-1 rounded-full text-xs transition">LABS</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <template x-if="activeTab === 'projects'">
+                <div class="glass p-6 rounded-2xl hover-glow group cursor-pointer">
+                    <div class="h-64 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                         <div class="w-full h-full bg-gradient-to-br from-blue-900 to-black flex items-center justify-center group-hover:scale-110 transition duration-500 text-6xl">🚀</div>
+                    </div>
+                    <h4 class="text-xl font-bold">Nebula Dashboard</h4>
+                    <p class="text-gray-400 text-sm mt-2">Next.js • Three.js • Tailwind</p>
+                </div>
+            </template>
+
+            <template x-if="activeTab === 'projects'">
+                <div class="glass p-6 rounded-2xl hover-glow group cursor-pointer">
+                    <div class="h-64 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-purple-900 to-black flex items-center justify-center group-hover:scale-110 transition duration-500 text-6xl">🎨</div>
+                    </div>
+                    <h4 class="text-xl font-bold">Aura Interface</h4>
+                    <p class="text-gray-400 text-sm mt-2">React • Framer Motion • GSAP</p>
+                </div>
+            </template>
+
+            <template x-if="activeTab === 'labs'">
+                <div class="col-span-2 py-20 text-center text-gray-500 italic">
+                    Experimental 3D shaders and AI integrations coming soon...
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-20 text-center border-t border-gray-800">
+        <h3 class="text-2xl mb-4">Let's build something epic.</h3>
+        <a href="mailto:hello@example.com" class="text-blue-500 text-lg hover:underline">hello@yourname.com</a>
+    </footer>
+
+</body>
+</html>
